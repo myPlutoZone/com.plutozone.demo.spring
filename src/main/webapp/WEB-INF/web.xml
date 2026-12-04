@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app
+	xmlns="https://jakarta.ee/xml/ns/jakartaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+		https://jakarta.ee/xml/ns/jakartaee
+		https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+	version="6.1">
+	
+	<display-name>Spring MVC Application for com.plutozone.demo.spring</display-name>
+	<!-- [2026-11-12][pluto#brightsoft.co.kr][DELETE: Character Encoding Filter] -->
+	<!--
+	<filter>
+		<filter-name>encodingFilter</filter-name>
+		<filter-class>
+			org.springframework.web.filter.CharacterEncodingFilter
+		</filter-class>
+		<init-param>
+			<param-name>encoding</param-name>
+			<param-value>UTF-8</param-value>
+		</init-param>
+		<init-param>
+			<param-name>forceEncoding</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>encodingFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+	-->
+	
+	<!-- [2026-11-12][pluto#brightsoft.co.kr][DELETE: Spring Root Context] -->
+	<!--
+	<context-param>
+		<param-name>contextConfigLocation</param-name>
+		<param-value>
+			/WEB-INF/applicationContext.xml
+		</param-value>
+	</context-param>
+	<listener>
+		<listener-class>
+			org.springframework.web.context.ContextLoaderListener
+		</listener-class>
+	</listener>
+	-->
+	
+	<!-- [2026-11-12][pluto#brightsoft.co.kr][DELETE: Spring MVC DispatcherServlet] -->
+	<!--
+	<servlet>
+		<servlet-name>dispatcher</servlet-name>
+		<servlet-class>
+			org.springframework.web.servlet.DispatcherServlet
+		</servlet-class>
+		<init-param>
+			<param-name>contextConfigLocation</param-name>
+			<param-value></param-value>
+		</init-param>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>dispatcher</servlet-name>
+		<url-pattern>/</url-pattern>
+	</servlet-mapping>
+	-->
+	
+	<session-config>
+		<session-timeout>10</session-timeout>
+		<cookie-config>
+			<http-only>true</http-only>
+		</cookie-config>
+	</session-config>
+	
+	<!-- [2026-11-12][pluto#brightsoft.co.kr][INSERT: System Error Page for Web Application Server] -->
+	<!-- bad request(400), unauthorized(401), access deny(403), file not found(404), method not allowed(405), request timeout(408), format not supported(415), internal server error(500), service unavailable(503), exception(java.lang.exception), exception(javax.servlet.servletexception) -->
+	<error-page>
+		<error-code>400</error-code>
+		<location>/error.web?code=400</location>
+	</error-page>
+	<error-page>
+		<error-code>401</error-code>
+		<location>/error.web?code=401</location>
+	</error-page>
+	<error-page>
+		<error-code>403</error-code>
+		<location>/error.web?code=403</location>
+	</error-page>
+	<error-page>
+		<error-code>404</error-code>
+		<location>/error.web?code=404</location>
+	</error-page>
+	<error-page>
+		<error-code>405</error-code>
+		<location>/error.web?code=405</location>
+	</error-page>
+	<error-page>
+		<error-code>408</error-code>
+		<location>/error.web?code=408</location>
+	</error-page>
+	<error-page>
+		<error-code>415</error-code>
+		<location>/error.web?code=415</location>
+	</error-page>
+	<error-page>
+		<error-code>500</error-code>
+		<location>/error.web?code=500</location>
+	</error-page>
+	<error-page>
+		<error-code>503</error-code>
+		<location>/error.web?code=503</location>
+	</error-page>
+	<error-page>
+		<exception-type>java.lang.Exception</exception-type>
+		<location>/error.web?code=exception</location>
+	</error-page>
+	<error-page>
+		<exception-type>javax.servlet.ServletException</exception-type>
+		<location>/error.web?code=servletException</location>
+	</error-page>
+	
+	<!-- [2026-11-12][pluto#brightsoft.co.kr][INSERT: Welcome Page] -->
+	<welcome-file-list>
+		<welcome-file>index.html</welcome-file>
+		<welcome-file>index.jsp</welcome-file>
+		<welcome-file>index.web</welcome-file>
+		<welcome-file>login.web</welcome-file>
+	</welcome-file-list>
+</web-app>

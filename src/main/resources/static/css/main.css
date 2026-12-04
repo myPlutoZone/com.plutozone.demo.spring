@@ -1,0 +1,85 @@
+/**
+ * YOU ARE STRICTLY PROHIBITED TO COPY, DISCLOSE, DISTRIBUTE, MODIFY OR USE THIS PROGRAM
+ * IN PART OR AS A WHOLE WITHOUT THE PRIOR WRITTEN CONSENT OF PLUTOZONE.COM.
+ * PLUTOZONE.COM OWNS THE INTELLECTUAL PROPERTY RIGHTS IN AND TO THIS PROGRAM.
+ * COPYRIGHT (C) 2019 PLUTOZONE.COM ALL RIGHTS RESERVED.
+ *
+ * 하기 프로그램에 대한 저작권을 포함한 지적재산권은 plutozone.com에 있으며,
+ * plutozone.com이 명시적으로 허용하지 않는 사용, 복사, 변경 및 제 3자에 의한 공개, 배포는 엄격히 금지되며
+ * plutozone.com의 지적재산권 침해에 해당된다.
+ * Copyright (C) 2019 plutozone.com All Rights Reserved.
+ *
+ *
+ * Program		: com.plutozone.common
+ * Description	:
+ * Environment	:
+ * File			: /static/css/main.css
+ * Notes		:
+ * History		: [NO][Programmer][Description]
+ *				: [20190117101800][pluto#plutozone.com][CREATE: Initial Release]
+ */
+@charset "UTF-8";
+
+/* border:3px solid red; */
+/* padding:top right bottom left; */
+
+th {font-family:NanumGothicBold;}
+select {font-size:12px;}
+select:focus {background-color:#f0f0f0;}
+input:focus {background-color:#f0f0f0;}
+input[type="button"] {font-family:NanumGothicBold;font-size:12px;}
+
+#TXT_INPUT_REQUIRED {font-size:12px;}
+
+#box_login {width:300px;clear:both;position:relative;margin:10px auto 10px;background-color:rgba(255,255,255,0.5);border:1px solid #f0f0f0;color:white;}
+#box_write {width:800px;clear:both;position:relative;margin:0px auto 50px;border:0px solid #f0f0f0;}
+
+#calendar {width: 100%; height: 100%; position: absolute; z-index: 1;}
+#calendar table {background: #FFFFFF; border: 1px solid #CCC; border-collapse: collapse;}
+#calendar table th {text-align: center; background: #F0F0F0; padding: 3px; min-width: 30px;}
+#calendar table td {text-align: center; background: #FFFFFF; min-width: 30px;}
+#calendar table .calendar_sun {color: #FF0000;}
+#calendar table .calendar_sat {color: #0000ff;}
+#calendar table .calendar_day {color: #000000;}
+#calendar table .calendar_today {color: #00FF00; font-weight: bold; font-size: 14px;}
+#calendar a {color: #000000; text-decoration: none;}
+
+.txtLeft   {text-align:left !important;}
+.txtRight  {text-align:right !important;}
+.txtCenter {text-align:center !important;}
+
+.fltLeft {float:left !important;}
+
+.frmLogin  {padding:10px 10px 0px 10px;}
+.frmWrite {position:relative;margin:10px 10px 0px 10px;}
+
+.brdSearchArea {position:relative;width:100%;overflow:hidden;margin:10px 0 10px;text-align:right;}
+.brdSearchArea .select {display:inline-block;}
+
+.brdInfo {font-size:12px;margin:-18px 0px 7px 0px;text-align:left;color:#999;}
+.brdRequired {font-size:12px;margin:10px 0px 7px 0px;text-align:left;color:#999;}
+
+.tblColReadonly {margin-top:10px;width:100%;border-collapse:separate;border-collapse:collapse;border-spacing:1px;border-top:2px solid #616161;border-bottom:1px solid #ccc;}
+.tblColEditable {margin-top:10px;width:100%;border-collapse:separate;border-collapse:collapse;border-spacing:1px;border-top:2px solid #616161;border-bottom:1px solid #ccc;}
+.tblColReadonly th {background:#f9f9f9;border-bottom:1px solid #e5e5e5;text-align:left;font-weight:normal;color:#333;vertical-align:middle;font-size:12px;padding:8px 8px 8px 8px;line-height:14px;}
+.tblColEditable th {background:#f9f9f9;border-bottom:1px solid #e5e5e5;text-align:left;font-weight:normal;color:#333;vertical-align:middle;font-size:12px;padding:8px 3px 8px 3px;line-height:14px;}
+.tblColReadonly td {border-bottom:1px solid #e5e5e5;text-align:left;font-size:12px;padding:8px 8px 8px 8px;line-height:14px;}
+.tblColEditable td {border-bottom:1px solid #e5e5e5;text-align:left;font-size:12px;padding:3px 3px 3px 3px;line-height:14px;}
+
+.tblRow {width:100%;letter-spacing:0.5px;border-collapse:separate;border-collapse:collapse;border-spacing:0px;border-top:2px solid #616161;border-bottom:1px solid #ccc;}
+.tblRow th {background:#f9f9f9;border-bottom:1px solid #949494;text-align:center;font-weight:normal;color:#333;vertical-align:middle;font-size:12px;padding:8px 8px 8px 8px;line-height:14px;}
+.tblRow th span {vertical-align:middle;display:inline-block;display:inline;margin-right:3px;line-height:14px;}
+.tblRow td {border-bottom:1px solid #e5e5e5;text-align:center;font-size:12px;padding:8px 8px 8px 8px;line-height:14px;}
+
+.pagination {position:relative;display:block;margin-top:15px;text-align:center;}
+.pagination a {display:inline-block;line-height:23px;font-size:12px;}
+.pagination strong {display:inline-block;width:23px;height:23px;line-height:23px;font-size:12px;background:#145ea9;color:#ffffff;border:1px solid #f0f0f0;}
+
+.btnBox			{border-radius:5px;position:relative;width:100%;margin-top:15px;display:block;}
+.btnBoxRight	{border-radius:5px;text-align:right;margin-top:10px;}
+.btnBoxAbsRight	{border-radius:5px;position:absolute;right:0px;top:0px;}
+
+.btnBasic		{border-radius:5px;display:inline-block;min-width:50px;height:26px;line-height:26px;text-align:center;background-color:#606060;color:#ffffff;vertical-align:middle;margin:10px auto 10px;padding:0px 7px;}
+.btnMore		{border-radius:5px;display:inline-block;min-width:50px;height:26px;line-height:26px;text-align:center;background-color:#f9f9f9;color:#808080;vertical-align:middle;margin:10px auto 10px;padding:0px 7px;}
+.btnOnTable		{border-radius:5px;display:inline-block;min-width:50px;height:26px;line-height:26px;text-align:center;background-color:#606060;color:#ffffff;vertical-align:middle;}
+.btnBack		{margin-bottom:7px;text-align:center;color:#959595;font-size:12px;height:20px;line-height:20px;}

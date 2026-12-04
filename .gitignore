@@ -31,14 +31,3 @@ build/
 .vscode/
 /bin/
 /upload/
-
-
-.mvn/
-mvnw.cmd
-.classpath
-.project
-.project.original
-deploy.*
-pom.xml
-README*.*
-src

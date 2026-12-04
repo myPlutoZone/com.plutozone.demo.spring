@@ -1,0 +1,44 @@
+/**
+ * YOU ARE STRICTLY PROHIBITED TO COPY, DISCLOSE, DISTRIBUTE, MODIFY OR USE THIS PROGRAM
+ * IN PART OR AS A WHOLE WITHOUT THE PRIOR WRITTEN CONSENT OF PLUTOZONE.COM.
+ * PLUTOZONE.COM OWNS THE INTELLECTUAL PROPERTY RIGHTS IN AND TO THIS PROGRAM.
+ * COPYRIGHT (C) 2017 PLUTOZONE.COM ALL RIGHTS RESERVED.
+ *
+ * 하기 프로그램에 대한 저작권을 포함한 지적재산권은 plutozone.com에 있으며,
+ * plutozone.com이 명시적으로 허용하지 않는 사용, 복사, 변경 및 제 3자에 의한 공개, 배포는 엄격히 금지되며
+ * plutozone.com의 지적재산권 침해에 해당된다.
+ * Copyright (C) 2017 plutozone.com All Rights Reserved.
+ *
+ *
+ * Program		: com.plutozone.common
+ * Description	:
+ * Environment	:
+ * File			: /static/css/font.css
+ * Notes		:
+ * History		: [NO][Programmer][Description]
+ *				: [20170530093500][pluto#plutozone.com][CREATE: Initial Release]
+ *				: [20190116144700][pluto#plutozone.com][DELETE: NanumGothicBold, NanumGothicExtraBold]
+ */
+
+@charset "UTF-8";
+
+@font-face {
+	font-family:'NanumGothic';
+	src:url(/static/css/font/NanumGothic.eot);
+	src:url(/static/css/font/NanumGothic.eot?#iefix) format('embeded-opentype'),
+		url(/static/css/font/NanumGothic.woff) format('woff');
+}
+@font-face {
+	font-family:'NanumGothicBold';
+	src:url(/static/css/font/NanumGothicBold.eot);
+	src:url(/static/css/font/NanumGothicBold.eot?#iefix) format('embeded-opentype'),
+		url(/static/css/font/NanumGothicBold.woff) format('woff');
+}
+/*
+@font-face {
+	font-family:'NanumGothicExtraBold';
+	src:url(/static/css/font/NanumGothicExtraBold.eot);
+	src:url(/static/css/font/NanumGothicExtraBold.eot?#iefix) format('embeded-opentype'),
+		url(/static/css/font/NanumGothicExtraBold.woff) format('woff');
+}
+*/

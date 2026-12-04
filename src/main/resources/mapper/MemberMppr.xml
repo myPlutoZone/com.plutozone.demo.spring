@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.plutozone.member.mapper.MemberMppr">
+	<select id="login" resultType="com.plutozone.auth.dto.AuthDto">
+		SELECT
+			seq_mbr AS seqMbr, email, passwd AS password, nm_nick AS nmNick
+		FROM
+			tb_mbr
+		WHERE
+			email = #{email}
+	</select>
+	<insert id="insert">
+		INSERT INTO tb_mbr
+			(email, passwd, nm_nick, dt_reg)
+		VALUES
+			(#{email}, #{password}, #{nmNick}, NOW())
+	</insert>
+</mapper>

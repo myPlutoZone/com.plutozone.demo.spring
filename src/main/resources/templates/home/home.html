@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{common/header :: header}"></th:block>
+	<link rel="stylesheet" href="/static/css/main.css" type="text/css" />
+<body>
+<form name="frmMain" id="frmMain">
+<div class="container">
+	<header></header>
+	<section class="content">
+		<article>
+			<a href="/auth/signup.web">회원 가입</a> | <a href="/auth/login.web">로그인</a> | <a href="/posts.web">게시판</a>
+		</article>
+	</section>
+	<th:block th:replace="~{common/footer :: footer}"></th:block>
+</div>
+</form>
+</body>
+</html>

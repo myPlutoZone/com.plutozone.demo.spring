@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.plutozone.post.mapper.PostMppr">
+	<select id="list" resultType="com.plutozone.post.dto.PostDto">
+		SELECT
+			seq_post AS seqPost, title, content, register, dt_reg AS dtReg
+		FROM
+			tb_post
+		ORDER BY
+			seq_post DESC
+		LIMIT #{size} OFFSET #{offset}
+	</select>	
+	<select id="select" resultType="com.plutozone.post.dto.PostDto">
+		SELECT
+			seq_post AS seqPost, title, content, register, dt_reg AS dtReg
+		FROM
+			tb_post
+		WHERE
+			seq_post = #{seqPost}
+	</select>	
+	<insert id="insert">
+		INSERT INTO tb_post
+			(title, content, register, dt_reg)
+		VALUES
+			(#{title}, #{content}, #{register}, NOW())
+	</insert>
+</mapper>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{common/header :: header}"></th:block>
+	<link rel="stylesheet" href="/static/css/main.css" type="text/css" />
+<body>
+<form name="frmMain" id="frmMain" method="post" action="/auth/login.web">
+<div class="container">
+	<header></header>
+	<section class="content">
+		<article>
+			<div id="box_login">
+				<div class="frmLogin">
+					<label style="color: #000; display: inline-flex; align-items: flex-start; width: 250px; gap: 10px;"><span style="width: 80px;">Email</span><input style="width: 150px;" name="email" type="text" required value="pluto@plutozone.com"></label><br>
+					<label style="color: #000; display: inline-flex; align-items: flex-start; width: 250px; gap: 10px;"><span style="width: 80px;">Password</span><input style="width: 150px;" name="password" type="password" required value="12345678"></label><br>
+				</div>
+				<div>
+					<a class="btnMore" href="/auth/signup.web">회원 가입</a>
+					<a class="btnBasic" href="javascript:frmMain.submit();" id="submit">로그인</a>
+				</div>
+			</div>
+		</article>
+	</section>
+	<th:block th:replace="~{common/footer :: footer}"></th:block>
+</div>
+</form>
+</body>
+</html>

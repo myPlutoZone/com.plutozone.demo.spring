@@ -1,0 +1,89 @@
+/**
+ * YOU ARE STRICTLY PROHIBITED TO COPY, DISCLOSE, DISTRIBUTE, MODIFY OR USE THIS PROGRAM
+ * IN PART OR AS A WHOLE WITHOUT THE PRIOR WRITTEN CONSENT OF PLUTOZONE.COM.
+ * PLUTOZONE.COM OWNS THE INTELLECTUAL PROPERTY RIGHTS IN AND TO THIS PROGRAM.
+ * COPYRIGHT (C) 2019 PLUTOZONE.COM ALL RIGHTS RESERVED.
+ *
+ * 하기 프로그램에 대한 저작권을 포함한 지적재산권은 plutozone.com에 있으며,
+ * plutozone.com이 명시적으로 허용하지 않는 사용, 복사, 변경 및 제 3자에 의한 공개, 배포는 엄격히 금지되며
+ * plutozone.com의 지적재산권 침해에 해당된다.
+ * Copyright (C) 2019 plutozone.com All Rights Reserved.
+ *
+ *
+ * Program		: com.plutozone.common
+ * Description	:
+ * Environment	:
+ * File			: /static/css/common.css
+ * Notes		:
+ * History		: [NO][Programmer][Description]
+ *				: [20190111101500][pluto#plutozone.com][CREATE: Initial Release]
+ */
+@charset "UTF-8";
+@import url(/static/css/font.css);
+@import url(/static/css/initial.css);
+
+/* border:3px solid red; */
+/* padding:top right bottom left; */
+.container {display:flex;flex-direction:column;align-items:center;padding-top:10px;padding-left:10px;padding-right:10px;}
+.container header {width:1024px;vertical-align:middle;}
+.container header .ci {text-align:left;}
+.container header .nav_top {position:relative;top:-40px;text-align:right;}
+.container header .nav_top ul li {display:inline;}
+.container header .nav_top li select {font-size:12px;line-height:24px;height:24px;}
+.container header .nav_top li + li select {margin-right:5px;}
+.container header .nav_top li + li + li + li {margin-left:5px;padding-left:10px;background:url("/static/image/base/bar_line.gif") no-repeat 0 center;}
+.container header .nav_icon {display:none;}
+.container header .nav_gnb {position:relative;top:-20px;text-align:right;font-size:14px;line-height:24px;}
+.container header .nav_gnb ul li {position:relative;display:inline;font-family:'NanumGothicBold';margin-left:15px;}
+.container header .nav_gnb ul li a {color:#1a1a1a;}
+.container header .nav_gnb ul li a:hover {color:#1d2088;}
+.container header .nav_icon {display:none;text-align:right;}
+.container .content {width:1024px;min-height:256px;_height:256px;display:flex;}
+.container .content nav, aside {flex-basis:150px;flex-shrink:0;text-align:center;}
+.container .content .nav_sub {float:left;width:140px;text-align:left;}
+.container .content .nav_sub h2 {width:122px;padding:10px 10px 10px 10px;vertical-align:middle;font-size:14px;font-family:'NanumGothicBold';border-bottom:1px solid #e4e4e4;letter-spacing:1px;background:#e4e4e4;}
+.container .content .nav_sub ul {width:140px;border-left:1px solid #e4e4e4;border-right:1px solid #e4e4e4;}
+.container .content .nav_sub li {border-bottom:1px solid #e1e1e1;}
+.container .content .nav_sub li a {display:block;padding:13px 5px 13px 10px;font-size:13px;letter-spacing:-0.5px;color:#565656;}
+.container .content .nav_sub li a:hover {color:#1d2088;}
+.container .content article {width:100%;text-align:center;}
+.container .content article .nav_location {margin-top:0px;text-align:right;height:12px;line-height:12px;}
+.container .content article .nav_location a {font-size:12px;color:#959595;display:inline-block;line-height:12px;height:12px;}
+.container .content article .nav_location span {font-size:12px;font-family:'NanumGothicBold';margin-left:5px;color:#959595;display:inline-block;line-height:12px;height:12px;background:url("/common/image/base/icon_arrow.png") no-repeat 0px center;padding-left:11px;}
+.container footer {width:1024px;text-align:center;}
+.container footer .copyright {width:1024px;margin-top:10px;text-align:center;color:white;background-color:rgba(0, 0, 0, 0.3);line-height:20px;}
+
+@media(max-width: 500px) {
+	table:not(.notBlock), thead:not(.notBlock), tbody:not(.notBlock), th:not(.notBlock), td:not(.notBlock), tr:not(.notBlock) {display:block;}
+	tr:not(.notBlock) {border-bottom:1px solid #616161;}
+	td:not(.notBlock) {padding:3px 3px 3px 0px !important;}
+	input[type="text"] {width:80% !important;}
+	input[type="password"] {width:80% !important;}
+	select {width:100px !important;}
+	.container header {width:100%;}
+	.container header .ci {display:none;}
+	.container header .nav_top {top:0;text-align:right;}
+	.container header .nav_icon {display:block;}
+	.container header .nav_gnb {top:0;display:none;}
+	.container header .nav_gnb > ul > li {display:block;text-align:center;}
+	.container .content {width:100%;flex-direction:column;}
+	.container .content nav, .container .content aside {flex-basis:auto;}
+	.container .content .nav_sub {margin-top:10px;width:100%;text-align:center;}
+	.container .content .nav_sub h2 {width:100%;padding:3px;vertical-align:middle;font-size:14px;font-family:'NanumGothicBold';border-bottom:0;letter-spacing:0px;background:#e4e4e4;}
+	.container .content .nav_sub ul {width:100%;border-left:0;border-right:0;}
+	.container .content .nav_sub li {border-bottom:0;}
+	.container .content .nav_sub li a {display:block;padding:0;font-size:13px;letter-spacing:1px;color:#565656;}
+	.container .content .nav_sub li a:hover {color:#1d2088;}
+	.container .content article .nav_location {display:none;}
+	.container .content article {order:1;}
+	.container .content article #BOX_LOING {width:100%;}
+	.container .content article #BOX_WRITE {width:100%;}
+	.container .content nav {order:0;}
+	.container .content aside {order:2;}
+	.container footer {width:100%;}
+	.container footer .copyright {width:100%;}
+	#mce_40 {width: 100% !important;}
+}
+
+#background_image {background-image:url(https://source.unsplash.com/category/nature/1600x900);background-size:cover;min-height:100vh;margin:0;}
+#box_error {margin-top:80px;font-size:12px;padding:10px;}

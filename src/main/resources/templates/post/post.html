@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:replace="~{common/header :: header}"></th:block>
+	<link rel="stylesheet" href="/static/css/main.css" type="text/css" />
+<body>
+<form name="frmMain" id="frmMain" method="post" action="/posts.web">
+<div class="container">
+	<header></header>
+	<section class="content">
+		<article>
+			<div id="box_write">
+				<div class="frmWrite">
+					<input name="title" placeholder="제목" maxlength="300" required style="width: 100%;"><br>
+					<textarea name="content" placeholder="내용" required></textarea><br>
+				</div>
+				<div>
+					<a class="btnBasic" href="javascript:frmMain.submit();" id="submit">등록</a>
+				</div>
+			</div>
+			<ul>
+				<li th:each="p : ${posts}">
+					<b th:text="${p.title}">title</b> <span th:text="${p.dtReg}">date</span>
+					<p th:text="${p.content}">content</p>
+				</li>
+			</ul>
+			<a class="btnMore"  href="/auth/logout.web">로그아웃</a>
+		</article>
+	</section>
+	<th:block th:replace="~{common/footer :: footer}"></th:block>
+</div>
+</form>
+</body>
+</html>
