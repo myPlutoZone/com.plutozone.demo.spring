@@ -25,12 +25,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-// import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-// import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.NoHandlerFoundException;
@@ -65,7 +65,7 @@ public class ExceptionHandlerWeb {
 	 * <p>EXAMPLE:</p>
 	 */
 	@ExceptionHandler(value = {NoHandlerFoundException.class, NoResourceFoundException.class}, produces = MediaType.TEXT_HTML_VALUE)
-	// @ResponseStatus(HttpStatus.NOT_FOUND)
+	@ResponseStatus(HttpStatus.NOT_FOUND)
 	public String handle404(Exception e, HandlerMethod handlerMethod, HttpServletRequest request, Model model) {
 		
 		String code = "404";
@@ -89,7 +89,7 @@ public class ExceptionHandlerWeb {
 	 * <p>EXAMPLE:</p>
 	 */
 	@ExceptionHandler(value = ServletException.class, produces = MediaType.TEXT_HTML_VALUE)
-	// @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
 	public String handleServletException(ServletException e, HandlerMethod handlerMethod, HttpServletRequest request, Model model) {
 		
 		String code = "servletException";
@@ -113,7 +113,7 @@ public class ExceptionHandlerWeb {
 	 * <p>EXAMPLE:</p>
 	 */
 	@ExceptionHandler(value = IllegalArgumentException.class, produces = MediaType.TEXT_HTML_VALUE)
-	// @ResponseStatus(HttpStatus.BAD_REQUEST)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public String handleIllegalArgument(IllegalArgumentException e, HandlerMethod handlerMethod, HttpServletRequest request, Model model) {
 		
 		String code = "400";
@@ -137,7 +137,7 @@ public class ExceptionHandlerWeb {
 	 * <p>EXAMPLE:</p>
 	 */
 	@ExceptionHandler(value = Exception.class, produces = MediaType.TEXT_HTML_VALUE)
-	// @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
 	public String handleException(Exception e, HandlerMethod handlerMethod, HttpServletRequest request, Model model) {
 		
 		String code = "500";

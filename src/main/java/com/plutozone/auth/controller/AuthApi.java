@@ -84,9 +84,8 @@ public class AuthApi {
 		}
 		else {
 			return ResponseEntity
-					.ok(Map.of("accessToken", token,
-							"tokenType", "Bearer"
-							, "member", memberDto));
+					.ok(Map.of("accessToken", token, "tokenType", "Bearer"));
+					// .ok(Map.of("accessToken", token, "tokenType", "Bearer", "member", memberDto));
 		}
 	}
 	

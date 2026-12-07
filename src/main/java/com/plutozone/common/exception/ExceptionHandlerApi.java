@@ -67,8 +67,7 @@ public class ExceptionHandlerApi {
 		logging(code, e, handlerMethod, request);
 		
 		return ResponseEntity
-				.status(HttpStatus.OK)
-				// .badRequest()
+				.badRequest()
 				.body(Map.of("code", code
 					, "message", e.getMessage()
 				));
@@ -96,8 +95,7 @@ public class ExceptionHandlerApi {
 		result.put("message", "INTERNAL SERVER ERROR");
 		
 		return ResponseEntity
-				.status(HttpStatus.OK)
-				// .status(HttpStatus.INTERNAL_SERVER_ERROR)
+				.status(HttpStatus.INTERNAL_SERVER_ERROR)
 				.body(result);
 	}
 	
