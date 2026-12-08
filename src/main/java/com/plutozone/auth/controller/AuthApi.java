@@ -59,7 +59,6 @@ public class AuthApi {
 	 */
 	@PostMapping("/v1/auth/logout")
 	ResponseEntity<Void> logout() {
-		// [2026-11-11][pluto#plutozone.com][TODO-개선: JWT access tokens are non-state. Client must discard the token. For immediate server-side revocation, use Redis or JTI deny-list]
 		return ResponseEntity.noContent().build();
 	}
 	
