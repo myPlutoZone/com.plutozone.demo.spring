@@ -62,14 +62,16 @@ public class ExceptionHandlerApi {
 	 * <p>EXAMPLE:</p>
 	 */
 	@ExceptionHandler(value = ResponseStatusException.class, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<String> handleResponseStatusException(ResponseStatusException e, HandlerMethod handlerMethod, HttpServletRequest request) {
+	public ResponseEntity<?> handleResponseStatusException(ResponseStatusException e, HandlerMethod handlerMethod, HttpServletRequest request) {
 		
 		String code = Integer.toString(e.getStatusCode().value());
 		logging(code, e, handlerMethod, request);
 		
 		return ResponseEntity
-					.status(e.getStatusCode())
-					.body(e.getReason());
+				.status(e.getStatusCode())
+				.body(Map.of("code", code
+					, "message", e.getReason()
+				));
 	}
 	
 	/**
