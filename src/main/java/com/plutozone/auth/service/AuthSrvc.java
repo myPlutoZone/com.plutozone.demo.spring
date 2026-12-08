@@ -18,9 +18,11 @@
  */
 package com.plutozone.auth.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.plutozone.auth.dto.AuthDto;
 import com.plutozone.common.service.JwtSrvc;
@@ -37,14 +39,36 @@ import com.plutozone.member.mapper.MemberMppr;
 @Service("com.plutozone.auth.service.AuthSrvc")
 public class AuthSrvc {
 	
-	private final MemberMppr memberMppr;
-	private final PasswordEncoder passwordEncoder;
-	private final JwtSrvc jwtSrvc;
+	private final MemberMppr		memberMppr;
+	private final PasswordEncoder	passwordEncoder;
+	private final JwtSrvc			jwtSrvc;
 
 	public AuthSrvc(MemberMppr memberMppr, PasswordEncoder passwordEncoder, JwtSrvc jwtSrvc) {
 		this.memberMppr			= memberMppr;
 		this.passwordEncoder	= passwordEncoder;
 		this.jwtSrvc			= jwtSrvc;
+	}
+	
+	/**
+	 * @param String(email)
+	 * @param String(password)
+	 * @return String
+	 * 
+	 * @since 2026-11-05
+	 * <p>DESCRIPTION:</p>
+	 * <p>IMPORTANT:</p>
+	 * <p>EXAMPLE:</p>
+	 */
+	public String login(String email, String password) {
+		
+		AuthDto authDto = memberMppr.login(email.trim().toLowerCase());
+		
+		if (authDto == null || !passwordEncoder.matches(password, authDto.password())) {
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "[Service] Unauthorized(invalid ID or Password)!");
+			// throw new IllegalArgumentException("[Service] invalid credentials!");
+		}
+		
+		return jwtSrvc.issue(authDto.seqMbr(), authDto.email(), authDto.nmNick());
 	}
 	
 	/**
@@ -67,26 +91,5 @@ public class AuthSrvc {
 			throw new IllegalArgumentException("[Service] email already exists!");
 		
 		memberMppr.insert(normalized, passwordEncoder.encode(password), nmNick);
-	}
-	
-	/**
-	 * @param String(email)
-	 * @param String(password)
-	 * @return String
-	 * 
-	 * @since 2026-11-05
-	 * <p>DESCRIPTION:</p>
-	 * <p>IMPORTANT:</p>
-	 * <p>EXAMPLE:</p>
-	 */
-	public String login(String email, String password) {
-		
-		AuthDto authDto = memberMppr.login(email.trim().toLowerCase());
-		
-		if (authDto == null || !passwordEncoder.matches(password, authDto.password())) {
-			throw new IllegalArgumentException("[Service] invalid credentials!");
-		}
-		
-		return jwtSrvc.issue(authDto.seqMbr(), authDto.email(), authDto.nmNick());
 	}
 }

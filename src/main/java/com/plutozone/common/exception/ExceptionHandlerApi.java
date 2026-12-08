@@ -31,6 +31,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.HandlerMethod;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.plutozone.util.servlet.Request;
 
@@ -48,6 +49,28 @@ import jakarta.servlet.http.HttpServletRequest;
 public class ExceptionHandlerApi {
 	
 	private static final Logger logger = LoggerFactory.getLogger(ExceptionHandlerApi.class);
+	
+	/**
+	 * @param ResponseStatusException
+	 * @param HandlerMethod
+	 * @param HttpServletRequest
+	 * @return ResponseEntity
+	 * 
+	 * @since 2026-11-18
+	 * <p>DESCRIPTION: BAD REQUEST(400)</p>
+	 * <p>IMPORTANT:</p>
+	 * <p>EXAMPLE:</p>
+	 */
+	@ExceptionHandler(value = ResponseStatusException.class, produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<String> handleResponseStatusException(ResponseStatusException e, HandlerMethod handlerMethod, HttpServletRequest request) {
+		
+		String code = Integer.toString(e.getStatusCode().value());
+		logging(code, e, handlerMethod, request);
+		
+		return ResponseEntity
+					.status(e.getStatusCode())
+					.body(e.getReason());
+	}
 	
 	/**
 	 * @param IllegalArgumentException

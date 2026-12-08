@@ -69,6 +69,7 @@ public class AuthWeb {
 		c.setPath("/");
 		c.setMaxAge(900);
 		response.addCookie(c);
+		
 		return "redirect:/posts.web";
 	}
 	

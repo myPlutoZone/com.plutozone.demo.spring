@@ -75,16 +75,9 @@ public class AuthApi {
 	ResponseEntity<?> login(@Valid @RequestBody MemberDto memberDto) {
 		String token = authSrvc.login(memberDto.email(), memberDto.password());
 		
-		if (token == null || token.isBlank()) {
-			return ResponseEntity
-					.status(HttpStatus.UNAUTHORIZED)
-					.body(Map.of("message", "이메일 또는 비밀번호가 올바르지 않습니다!"));
-		}
-		else {
-			return ResponseEntity
-					.ok(Map.of("accessToken", token, "tokenType", "Bearer"));
-					// .ok(Map.of("accessToken", token, "tokenType", "Bearer", "member", memberDto));
-		}
+		return ResponseEntity
+				.ok(Map.of("accessToken", token, "tokenType", "Bearer"));
+				// .ok(Map.of("accessToken", token, "tokenType", "Bearer", "member", memberDto));
 	}
 	
 	/**

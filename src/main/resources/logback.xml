@@ -25,6 +25,9 @@
 		</rollingPolicy>
 	</appender>
 	
+	<!-- [2026-12-08][pluto#plutozone.com][INSERT: For no warn(404) logging] -->
+	<logger name="org.springframework.web.servlet.PageNotFound" level="OFF"/>
+	
 	<root level="INFO">
 		<appender-ref ref="CONSOLE"/>
 		<appender-ref ref="FILE"/>
