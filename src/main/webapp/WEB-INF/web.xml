@@ -8,7 +8,7 @@
 	version="6.1">
 	
 	<display-name>Spring MVC Application for com.plutozone.demo.spring</display-name>
-	<!-- [2026-11-12][pluto#brightsoft.co.kr][DELETE: Character Encoding Filter] -->
+	<!-- [2026-11-12][pluto#plutozone.com][DELETE: Character Encoding Filter] -->
 	<!--
 	<filter>
 		<filter-name>encodingFilter</filter-name>
@@ -30,7 +30,7 @@
 	</filter-mapping>
 	-->
 	
-	<!-- [2026-11-12][pluto#brightsoft.co.kr][DELETE: Spring Root Context] -->
+	<!-- [2026-11-12][pluto#plutozone.com][DELETE: Spring Root Context] -->
 	<!--
 	<context-param>
 		<param-name>contextConfigLocation</param-name>
@@ -45,7 +45,7 @@
 	</listener>
 	-->
 	
-	<!-- [2026-11-12][pluto#brightsoft.co.kr][DELETE: Spring MVC DispatcherServlet] -->
+	<!-- [2026-11-12][pluto#plutozone.com][DELETE: Spring MVC DispatcherServlet] -->
 	<!--
 	<servlet>
 		<servlet-name>dispatcher</servlet-name>
@@ -71,7 +71,7 @@
 		</cookie-config>
 	</session-config>
 	
-	<!-- [2026-11-12][pluto#brightsoft.co.kr][INSERT: System Error Page for Web Application Server] -->
+	<!-- [2026-11-12][pluto#plutozone.com][INSERT: System Error Page for Web Application Server] -->
 	<!-- bad request(400), unauthorized(401), access deny(403), file not found(404), method not allowed(405), request timeout(408), format not supported(415), internal server error(500), service unavailable(503), exception(java.lang.exception), exception(javax.servlet.servletexception) -->
 	<error-page>
 		<error-code>400</error-code>
@@ -118,7 +118,7 @@
 		<location>/error.web?code=servletException</location>
 	</error-page>
 	
-	<!-- [2026-11-12][pluto#brightsoft.co.kr][INSERT: Welcome Page] -->
+	<!-- [2026-11-12][pluto#plutozone.com][INSERT: Welcome Page] -->
 	<welcome-file-list>
 		<welcome-file>index.html</welcome-file>
 		<welcome-file>index.jsp</welcome-file>

@@ -14,7 +14,7 @@
  * File			: RootConfig.java
  * Notes		:
  * History		: [NO][Programmer][Description]
- *				: [20261105164100][pluto#brightsoft.co.kr][CREATE: Initial Release]
+ *				: [20261105164100][pluto#plutozone.com][CREATE: Initial Release]
  */
 package com.plutozone.config;
 
@@ -33,7 +33,7 @@ import javax.sql.DataSource;
 
 /**
  * @version 1.0.0
- * @author pluto#brightsoft.co.kr
+ * @author pluto#plutozone.com
  * 
  * @since 2026-11-05
  * <p>DESCRIPTION:</p>

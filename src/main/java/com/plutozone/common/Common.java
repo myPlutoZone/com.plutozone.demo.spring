@@ -14,7 +14,7 @@
  * File			: Common.java
  * Notes		:
  * History		: [NO][Programmer][Description]
- *				: [20261112113632][pluto#brightsoft.co.kr][CREATE: Initial Release]
+ *				: [20261112113632][pluto#plutozone.com][CREATE: Initial Release]
  */
 package com.plutozone.common;
 
@@ -22,7 +22,7 @@ import org.slf4j.Logger;
 
 /**
  * @version 1.0.0
- * @author pluto#brightsoft.co.kr
+ * @author pluto#plutozone.com
  * 
  * @since 2026-11-12
  * <p>DESCRIPTION:</p>

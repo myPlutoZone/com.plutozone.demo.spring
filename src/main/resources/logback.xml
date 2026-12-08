@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
-	<!-- [2026-11-27][pluto#brightsoft.co.kr][REPORT: Define Logger Priority Level(all > trace > debug > info > warn > error > fatal > off)] -->
+	<!-- [2026-11-27][pluto#plutozone.com][REPORT: Define Logger Priority Level(all > trace > debug > info > warn > error > fatal > off)] -->
 	
 	<!-- Console -->
 	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">

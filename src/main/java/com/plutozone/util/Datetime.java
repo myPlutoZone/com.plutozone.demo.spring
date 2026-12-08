@@ -14,7 +14,7 @@
  * File			: Datetime.java
  * Notes		:
  * History		: [NO][Programmer][Description]
- *				: [20261112175707][pluto#brightsoft.co.kr][CREATE: Initial Release]
+ *				: [20261112175707][pluto#plutozone.com][CREATE: Initial Release]
  */
 package com.plutozone.util;
 
@@ -23,7 +23,7 @@ import java.util.Calendar;
 
 /**
  * @version 1.0.0
- * @author pluto#brightsoft.co.kr
+ * @author pluto#plutozone.com
  * 
  * @since 2026-11-12
  * <p>DESCRIPTION:</p>

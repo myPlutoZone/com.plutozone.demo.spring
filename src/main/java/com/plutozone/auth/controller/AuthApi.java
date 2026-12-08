@@ -14,10 +14,10 @@
  * File			: AuthApi.java
  * Notes		:
  * History		: [NO][Programmer][Description]
- *				: [20261111162516][pluto#brightsoft.co.kr][CREATE: Initial Release]
- *				: [20261130153100][pluto#brightsoft.co.kr][UPDATE: @Controller and @ResponseBody to @RestController(ExceptionHandlerApi]
- *				: [20261130153100][pluto#brightsoft.co.kr][DELETE: Logger(ExceptionHandlerApi)]
- *				: [20261130153100][pluto#brightsoft.co.kr][INSERT: @RequiredArgsConstructor(private final AuthSrvc authSrvc)]
+ *				: [20261111162516][pluto#plutozone.com][CREATE: Initial Release]
+ *				: [20261130153100][pluto#plutozone.com][UPDATE: @Controller and @ResponseBody to @RestController(ExceptionHandlerApi]
+ *				: [20261130153100][pluto#plutozone.com][DELETE: Logger(ExceptionHandlerApi)]
+ *				: [20261130153100][pluto#plutozone.com][INSERT: @RequiredArgsConstructor(private final AuthSrvc authSrvc)]
  */
 package com.plutozone.auth.controller;
 
@@ -37,7 +37,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /**
  * @version 1.0.0
- * @author pluto#brightsoft.co.kr
+ * @author pluto#plutozone.com
  * 
  * @since 2026-11-11
  * <p>DESCRIPTION:</p>
@@ -59,7 +59,7 @@ public class AuthApi {
 	 */
 	@PostMapping("/v1/auth/logout")
 	ResponseEntity<Void> logout() {
-		// [2026-11-11][pluto#brightsoft.co.kr][TODO-개선: JWT access tokens are non-state. Client must discard the token. For immediate server-side revocation, use Redis or JTI deny-list]
+		// [2026-11-11][pluto#plutozone.com][TODO-개선: JWT access tokens are non-state. Client must discard the token. For immediate server-side revocation, use Redis or JTI deny-list]
 		return ResponseEntity.noContent().build();
 	}
 	
@@ -76,7 +76,7 @@ public class AuthApi {
 	ResponseEntity<?> login(@Valid @RequestBody MemberDto memberDto) {
 		String token = authSrvc.login(memberDto.email(), memberDto.password());
 		
-		// [2026-11-11][pluto#brightsoft.co.kr][TODO-개선: 요청 및 응답에 header/body 구조 적용 및 규격서 제공 등]
+		// [2026-11-11][pluto#plutozone.com][TODO-개선: 요청 및 응답에 header/body 구조 적용 및 규격서 제공 등]
 		if (token == null || token.isBlank()) {
 			return ResponseEntity
 					.status(HttpStatus.UNAUTHORIZED)
@@ -103,7 +103,7 @@ public class AuthApi {
 		
 		authSrvc.signup(memberDto.email(), memberDto.password(), memberDto.nmNick());
 		
-		// [2026-11-11][pluto#brightsoft.co.kr][TODO-개선: 요청 및 응답에 header/body 구조 적용 및 규격서 제공 등]
+		// [2026-11-11][pluto#plutozone.com][TODO-개선: 요청 및 응답에 header/body 구조 적용 및 규격서 제공 등]
 		return ResponseEntity
 					.status(HttpStatus.CREATED)
 					.body(Map.of("message", "created"));

@@ -14,7 +14,7 @@
  * File			: PostApi.java
  * Notes		:
  * History		: [NO][Programmer][Description]
- *				: [20261204160938][pluto#brightsoft.co.kr][CREATE: Initial Release]
+ *				: [20261204160938][pluto#plutozone.com][CREATE: Initial Release]
  */
 package com.plutozone.post.controller;
 
@@ -36,7 +36,7 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * @version 1.0.0
- * @author pluto#brightsoft.co.kr
+ * @author pluto#plutozone.com
  * 
  * @since 2026-12-04
  * <p>DESCRIPTION:</p>

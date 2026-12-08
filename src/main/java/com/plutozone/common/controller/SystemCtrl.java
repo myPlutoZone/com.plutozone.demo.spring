@@ -14,7 +14,7 @@
  * File			: SystemCtrl.java
  * Notes		:
  * History		: [NO][Programmer][Description]
- *				: [20261112174106][pluto#brightsoft.co.kr][CREATE: Initial Release]
+ *				: [20261112174106][pluto#plutozone.com][CREATE: Initial Release]
  */
 package com.plutozone.common.controller;
 
@@ -41,7 +41,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 /**
  * @version 1.0.0
- * @author pluto#brightsoft.co.kr
+ * @author pluto#plutozone.com
  * 
  * @since 2026-11-12
  * <p>DESCRIPTION:</p>
@@ -151,7 +151,7 @@ public class SystemCtrl extends Common {
 		}
 		finally {}
 		
-		// [2026-11-11][pluto#brightsoft.co.kr][TODO-개선: 요청 및 응답에 header/body 구조 적용 및 규격서 제공 등]
+		// [2026-11-11][pluto#plutozone.com][TODO-개선: 요청 및 응답에 header/body 구조 적용 및 규격서 제공 등]
 		return ResponseEntity
 				.status(HttpStatus.OK)
 				// .status(HttpStatus.NOT_FOUND)

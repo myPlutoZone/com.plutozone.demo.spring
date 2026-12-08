@@ -14,9 +14,9 @@
  * File			: AuthWeb.java
  * Notes		:
  * History		: [NO][Programmer][Description]
- *				: [20261105164100][pluto#brightsoft.co.kr][CREATE: Initial Release]
- *				: [20261111162516][pluto#brightsoft.co.kr][DELETE: API Method(AuthApi)]
- *				: [20261130153100][pluto#brightsoft.co.kr][DELETE: Logger(ExceptionHandlerWeb)]
+ *				: [20261105164100][pluto#plutozone.com][CREATE: Initial Release]
+ *				: [20261111162516][pluto#plutozone.com][DELETE: API Method(AuthApi)]
+ *				: [20261130153100][pluto#plutozone.com][DELETE: Logger(ExceptionHandlerWeb)]
  */
 package com.plutozone.auth.controller;
 
@@ -33,7 +33,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 /**
  * @version 1.0.0
- * @author pluto#brightsoft.co.kr
+ * @author pluto#plutozone.com
  * 
  * @since 2026-11-05
  * <p>DESCRIPTION:</p>
@@ -99,7 +99,7 @@ public class AuthWeb {
 	@PostMapping("/auth/signup.web")
 	String signup(@RequestParam("email") String email, @RequestParam("password") String password, @RequestParam("nmNick") String nmNick) {
 		
-		// [2026-11-12][pluto#brightsoft.co.kr][TODO-권장: @RequestParam을 DTO로 변경]
+		// [2026-11-12][pluto#plutozone.com][TODO-권장: @RequestParam을 DTO로 변경]
 		authSrvc.signup(email, password, nmNick);
 		
 		return "redirect:/auth/login.web?registered";

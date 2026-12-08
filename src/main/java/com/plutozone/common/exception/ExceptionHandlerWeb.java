@@ -14,8 +14,8 @@
  * File			: ExceptionHandlerWeb.java
  * Notes		:
  * History		: [NO][Programmer][Description]
- *				: [20261118153015][pluto#brightsoft.co.kr][CREATE: Initial Release]
- *				: [20261130162700][pluto#brightsoft.co.kr][UPDATE: Change Response Status(NONE)]
+ *				: [20261118153015][pluto#plutozone.com][CREATE: Initial Release]
+ *				: [20261130162700][pluto#plutozone.com][UPDATE: Change Response Status(NONE)]
  */
 package com.plutozone.common.exception;
 
@@ -40,7 +40,7 @@ import com.plutozone.util.servlet.Request;
 
 /**
  * @version 1.0.0
- * @author pluto#brightsoft.co.kr
+ * @author pluto#plutozone.com
  * 
  * @since 2026-11-18
  * <p>DESCRIPTION:</p>

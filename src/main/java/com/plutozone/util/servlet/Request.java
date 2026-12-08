@@ -14,7 +14,7 @@
  * File			: Request.java
  * Notes		:
  * History		: [NO][Programmer][Description]
- *				: [20261126214724][pluto#brightsoft.co.kr][CREATE: Initial Release]
+ *				: [20261126214724][pluto#plutozone.com][CREATE: Initial Release]
  */
 package com.plutozone.util.servlet;
 
@@ -22,7 +22,7 @@ import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * @version 1.0.0
- * @author pluto#brightsoft.co.kr
+ * @author pluto#plutozone.com
  * 
  * @since 2026-11-26
  * <p>DESCRIPTION:</p>

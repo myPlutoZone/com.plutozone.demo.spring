@@ -14,8 +14,8 @@
  * File			: ExceptionHandlerApi.java
  * Notes		:
  * History		: [NO][Programmer][Description]
- *				: [20261123174514][pluto#brightsoft.co.kr][CREATE: Initial Release]
- *				: [20261130162700][pluto#brightsoft.co.kr][UPDATE: Change Response Status(200)]
+ *				: [20261123174514][pluto#plutozone.com][CREATE: Initial Release]
+ *				: [20261130162700][pluto#plutozone.com][UPDATE: Change Response Status(200)]
  */
 package com.plutozone.common.exception;
 
@@ -38,7 +38,7 @@ import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * @version 1.0.0
- * @author pluto#brightsoft.co.kr
+ * @author pluto#plutozone.com
  * 
  * @since 2026-11-23
  * <p>DESCRIPTION:</p>

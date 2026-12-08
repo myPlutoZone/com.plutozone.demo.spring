@@ -14,7 +14,7 @@
  * File			: PostMppr.java
  * Notes		:
  * History		: [NO][Programmer][Description]
- *				: [20261105164100][pluto#brightsoft.co.kr][CREATE: Initial Release]
+ *				: [20261105164100][pluto#plutozone.com][CREATE: Initial Release]
  */
 package com.plutozone.post.mapper;
 
@@ -26,7 +26,7 @@ import java.util.List;
 
 /**
  * @version 1.0.0
- * @author pluto#brightsoft.co.kr
+ * @author pluto#plutozone.com
  * 
  * @since 2026-11-05
  * <p>DESCRIPTION:</p>
