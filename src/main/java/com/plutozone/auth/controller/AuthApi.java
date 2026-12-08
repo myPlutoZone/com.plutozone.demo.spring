@@ -75,7 +75,6 @@ public class AuthApi {
 	ResponseEntity<?> login(@Valid @RequestBody MemberDto memberDto) {
 		String token = authSrvc.login(memberDto.email(), memberDto.password());
 		
-		// [2026-11-11][pluto#plutozone.com][TODO-개선: 요청 및 응답에 header/body 구조 적용 및 규격서 제공 등]
 		if (token == null || token.isBlank()) {
 			return ResponseEntity
 					.status(HttpStatus.UNAUTHORIZED)
@@ -102,7 +101,6 @@ public class AuthApi {
 		
 		authSrvc.signup(memberDto.email(), memberDto.password(), memberDto.nmNick());
 		
-		// [2026-11-11][pluto#plutozone.com][TODO-개선: 요청 및 응답에 header/body 구조 적용 및 규격서 제공 등]
 		return ResponseEntity
 					.status(HttpStatus.CREATED)
 					.body(Map.of("message", "created"));

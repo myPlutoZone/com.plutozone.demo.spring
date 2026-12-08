@@ -53,12 +53,12 @@ Copyright © 2005 plutozone.com All Rights Reserved
 | Frontend | HTTP Client | Axios or Fetch |
 | Common | Source | Git |
 
-### 1-2. 향후
+### 1-2. 향후(=TODO)
 `Spring Security`는 `인증(Authentication)` 및 `인가(Authorization)`를 담당하는 공식 Spring 프로젝트이다.
 
+- API 요청 및 응답에 header/body 구조 적용 및 규격서 제공
 - CI 테이블 분리와 개인정보 암호화 그리고 검색용 HMAC 여부(원본 = 암호화 저장 by AES-256 + 검색 인덱스 by HMAC-SHA256)
-// [2026-11-11][pluto#plutozone.com][TODO-개선: JWT access tokens are non-state. Client must discard the token. For immediate server-side revocation, use Redis or JTI deny-list]
-- 로그 아웃 시 클라이언트는 해당 토큰을 즉시 폐기하고 서버 측에서 Redis나 JTI 차단 목록(deny-list)을 사용하여 즉시 폐기(참고: JWT 액세스 토큰은 상태를 저장하지 않습니다(stateless). 클라이언트는 해당 토큰을 폐기해야 합니다. 하십시오.
+- 로그 아웃 시 클라이언트는 해당 토큰을 즉시 폐기하고 서버 측에서 Redis나 JTI 차단 목록(deny-list)을 사용(참고: JWT는 stateless)
 
 | 영역 | 현재 또는 대상 | 개선 |
 | :--- | :--- | :--- |
