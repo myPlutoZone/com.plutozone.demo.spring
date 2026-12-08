@@ -11,6 +11,7 @@ Copyright © 2005 plutozone.com All Rights Reserved
 
 ## 1. Overview
 본 프로젝트는 Spring MVC + Maven 기반의 Backend Demo(Frontend Demo는 com.plutozone.demo.react를 참고)데모를 제공한다.
+
 ### 1-1. Frontend and Backend
 ```text
 ┌────────────────────────┐
@@ -54,6 +55,7 @@ Copyright © 2005 plutozone.com All Rights Reserved
 
 ### 1-2. 향후
 `Spring Security`는 `인증(Authentication)` 및 `인가(Authorization)`를 담당하는 공식 Spring 프로젝트이다.
+
 - CI 테이블 분리와 개인정보 암호화 그리고 검색용 HMAC 여부(원본 = 암호화 저장 by AES-256 + 검색 인덱스 by HMAC-SHA256)
 
 | 영역 | 현재 또는 대상 | 개선 |
