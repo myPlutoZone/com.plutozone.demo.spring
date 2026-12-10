@@ -83,8 +83,9 @@ public class PostSrvc {
 	 * <p>EXAMPLE:</p>
 	 */
 	public List<PostDto> list(int page, int size) {
-		int safeSize = Math.min(Math.max(size, 1), 100);
-		long offset = (long) Math.max(page - 1, 0) * safeSize;
+		int safeSize	= Math.min(Math.max(size, 1), 100);
+		long offset		= (long) Math.max(page - 1, 0) * safeSize;
+		
 		return mapper.list(offset, safeSize);
 	}
 }

@@ -64,7 +64,7 @@ public class AuthSrvc {
 		AuthDto authDto = memberMppr.login(email.trim().toLowerCase());
 		
 		if (authDto == null || !passwordEncoder.matches(password, authDto.password())) {
-			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "[Service] Unauthorized(invalid ID or Password)!");
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "[Service] unauthorized(invalid id or password)!");
 			// throw new IllegalArgumentException("[Service] invalid credentials!");
 		}
 		
