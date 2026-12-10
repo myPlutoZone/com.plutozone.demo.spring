@@ -69,6 +69,7 @@
 		<cookie-config>
 			<http-only>true</http-only>
 		</cookie-config>
+		<tracking-mode>COOKIE</tracking-mode>
 	</session-config>
 	
 	<!-- [2026-11-12][pluto#plutozone.com][INSERT: System Error Page for Web Application Server] -->

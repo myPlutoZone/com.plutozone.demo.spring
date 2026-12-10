@@ -19,6 +19,9 @@
 package com.plutozone.config;
 
 import com.plutozone.common.filter.JwtFilter;
+
+import jakarta.servlet.DispatcherType;
+
 import org.springframework.context.annotation.*;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -83,14 +86,19 @@ public class SecurityConfig {
 		http.csrf(csrf -> csrf.ignoringRequestMatchers("/v1/**"))
 				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
 				.authorizeHttpRequests(auth -> auth
-						.requestMatchers("/", "/auth/**", "/v1/auth/**", "/static/**", "/error.web").permitAll()
-						.requestMatchers("/posts.web", "/v1/posts/**").authenticated()
-						.anyRequest().permitAll())
+					.dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.FORWARD).permitAll()
+					.requestMatchers("/", "/auth/**", "/v1/auth/**", "/static/**", "/error.web").permitAll()
+					.requestMatchers("/posts.web", "/v1/posts/**").authenticated()
+					.anyRequest().permitAll())
 				.formLogin(form -> form.disable())
+				/* [2026-12-10][pluto#plutozone.com][REPORT: Development Mode]
+				.exceptionHandling(exception -> exception
+					.authenticationEntryPoint((request, response, e) -> response.sendRedirect("/auth/login.web")))
+				*/
 				.logout(logout -> logout
-						.logoutUrl("/logout")
-						.logoutSuccessUrl("/login?logout")
-						.clearAuthentication(true).invalidateHttpSession(true).deleteCookies("accessToken"));
+					.logoutUrl("/logout")
+					.logoutSuccessUrl("/login?logout")
+					.clearAuthentication(true).invalidateHttpSession(true).deleteCookies("accessToken"));
 		return http.build();
 	}
 }
