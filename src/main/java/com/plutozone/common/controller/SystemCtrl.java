@@ -108,7 +108,8 @@ public class SystemCtrl extends Common {
 	@ResponseBody
 	public ResponseEntity<Map<String, Object>> errorApi(@RequestParam(value = "code", required = false) String code, HttpServletRequest request) {
 		
-		Map<String, Object> result = new HashMap<>();
+		Map<String, Object> result	= new HashMap<>();
+		int responseStatus			= HttpStatus.INTERNAL_SERVER_ERROR.value();
 		
 		try {
 			
@@ -145,16 +146,29 @@ public class SystemCtrl extends Common {
 			result.put("code", code);
 			result.put("message", message);
 			
+			if (status instanceof Integer errorStatus) {
+				responseStatus = errorStatus;
+			}
+			else if (code != null && code.matches("\\d{3}")) {
+				responseStatus = Integer.parseInt(code);
+			}
 		}
 		catch (Exception e) {
 			loggerError(logger, this, e);
 		}
 		finally {}
 		
+		// [2026-12-09][pluto@plutozone.com][UPDATE: responseStatus]
 		return ResponseEntity
-				.status(HttpStatus.OK)
+				.status(responseStatus)
+				.body(result);
+		
+		/*
+		return ResponseEntity
+				.status(Integer.parseInt(code))
 				// .status(HttpStatus.NOT_FOUND)
 				.body(result);
+		*/
 	}
 	
 	/**

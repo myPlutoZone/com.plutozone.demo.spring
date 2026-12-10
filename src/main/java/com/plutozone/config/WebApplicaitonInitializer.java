@@ -19,6 +19,7 @@
 package com.plutozone.config;
 
 import org.springframework.web.filter.CharacterEncodingFilter;
+import org.springframework.web.filter.DelegatingFilterProxy;
 import org.springframework.web.servlet.support.AbstractAnnotationConfigDispatcherServletInitializer;
 
 /**
@@ -77,9 +78,18 @@ public class WebApplicaitonInitializer extends AbstractAnnotationConfigDispatche
 	 */
 	@Override
 	protected jakarta.servlet.Filter[] getServletFilters() {
-		CharacterEncodingFilter filter = new CharacterEncodingFilter();
-		filter.setEncoding("UTF-8");
-		filter.setForceEncoding(true);
-		return new jakarta.servlet.Filter[]{filter};
+		
+		CharacterEncodingFilter encodingFilter = new CharacterEncodingFilter();
+		encodingFilter.setEncoding("UTF-8");
+		encodingFilter.setForceEncoding(true);
+		
+		// [2027-12-09][pluto#plutozone.com][INSERT: securityFilter]
+		DelegatingFilterProxy securityFilter = new DelegatingFilterProxy("springSecurityFilterChain");
+		
+		return new jakarta.servlet.Filter[] {
+				encodingFilter,
+				securityFilter
+		};
+		// return new jakarta.servlet.Filter[]{encodingFilter};
 	}
 }

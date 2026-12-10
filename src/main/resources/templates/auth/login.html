@@ -4,6 +4,7 @@
 	<link rel="stylesheet" href="/static/css/main.css" type="text/css" />
 <body>
 <form name="frmMain" id="frmMain" method="post" action="/auth/login.web">
+<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
 <div class="container">
 	<header></header>
 	<section class="content">
