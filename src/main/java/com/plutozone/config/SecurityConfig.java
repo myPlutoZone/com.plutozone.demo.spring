@@ -23,6 +23,7 @@ import com.plutozone.common.filter.JwtFilter;
 import jakarta.servlet.DispatcherType;
 
 import org.springframework.context.annotation.*;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -32,6 +33,11 @@ import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.Arrays;
 
 /**
  * @version 1.0.0
@@ -70,6 +76,33 @@ public class SecurityConfig {
 	@Bean
 	JwtFilter JwtFilter() {
 		return new JwtFilter();
+	}
+	
+	/**
+	 * @param Environment
+	 * @return CorsConfigurationSource
+	 * 
+	 * @since 2026-12-11
+	 * <p>DESCRIPTION: CORS is handled by Spring Security so preflight requests are processed before authentication. Add trusted frontend origins to security.cors.allowed-origins in application.properties.</p>
+	 * <p>IMPORTANT:</p>
+	 * <p>EXAMPLE:</p>
+	 */
+	@Bean
+	CorsConfigurationSource corsConfigurationSource(Environment environment) {
+		var configuration	= new CorsConfiguration();
+		var allowedOrigins	= environment.getProperty("security.cors.allowed-origins", "");
+		
+		configuration.setAllowedOrigins(Arrays.stream(allowedOrigins.split(","))
+				.map(String::trim)
+				.filter(origin -> !origin.isEmpty())
+				.toList());
+		configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PATCH", "DELETE", "OPTIONS"));
+		configuration.setAllowedHeaders(Arrays.asList("*"));
+		configuration.setAllowCredentials(true);
+		
+		var source = new UrlBasedCorsConfigurationSource();
+		source.registerCorsConfiguration("/v1/**", configuration);
+		return source;
 	}
 	
 	/**

@@ -15,6 +15,7 @@
  * Notes		:
  * History		: [NO][Programmer][Description]
  *				: [20261105164100][pluto#plutozone.com][CREATE: Initial Release]
+ *				: [20261211224200][pluto#plutozone.com][DELETE: addCorsMappings(SecurityConfig)]
  */
 package com.plutozone.config;
 
@@ -22,8 +23,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.*;
-// import org.springframework.web.servlet.view.InternalResourceViewResolver;
-// import org.springframework.web.servlet.view.JstlView;
 import org.thymeleaf.spring6.SpringTemplateEngine;
 import org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver;
 import org.thymeleaf.spring6.view.ThymeleafViewResolver;
@@ -49,6 +48,7 @@ public class WebConfig implements WebMvcConfigurer {
 	 * <p>IMPORTANT:</p>
 	 * <p>EXAMPLE:</p>
 	 */
+	/*
 	@Override
 	public void addCorsMappings(CorsRegistry registry) {
 		registry.addMapping("/v1/**")
@@ -63,6 +63,7 @@ public class WebConfig implements WebMvcConfigurer {
 				.allowedHeaders("*")
 				.allowCredentials(true);
 	}
+	*/
 	
 	/**
 	 * @return SpringResourceTemplateResolver
