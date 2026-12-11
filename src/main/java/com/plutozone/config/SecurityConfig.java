@@ -23,6 +23,8 @@ import com.plutozone.common.filter.JwtFilter;
 import jakarta.servlet.DispatcherType;
 
 import org.springframework.context.annotation.*;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -72,7 +74,7 @@ public class SecurityConfig {
 	
 	/**
 	 * @param HttpSecurity
-	 * @param JwtFilter	 
+	 * @param JwtFilter
 	 * @throws Exception
 	 * @return SecurityFilterChain
 	 * 
@@ -83,22 +85,24 @@ public class SecurityConfig {
 	 */
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http, JwtFilter jwtFilter) throws Exception {
-		http.csrf(csrf -> csrf.ignoringRequestMatchers("/v1/**"))
-				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
-				.authorizeHttpRequests(auth -> auth
-					.dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.FORWARD).permitAll()
-					.requestMatchers("/", "/auth/**", "/v1/auth/**", "/static/**", "/error.web").permitAll()
-					.requestMatchers("/posts.web", "/v1/posts/**").authenticated()
-					.anyRequest().permitAll())
-				.formLogin(form -> form.disable())
-				/* [2026-12-10][pluto#plutozone.com][REPORT: Development Mode]
-				.exceptionHandling(exception -> exception
-					.authenticationEntryPoint((request, response, e) -> response.sendRedirect("/auth/login.web")))
-				*/
-				.logout(logout -> logout
-					.logoutUrl("/logout")
-					.logoutSuccessUrl("/login?logout")
-					.clearAuthentication(true).invalidateHttpSession(true).deleteCookies("accessToken"));
+		http.cors(Customizer.withDefaults())
+			.csrf(csrf -> csrf.ignoringRequestMatchers("/v1/**"))
+			.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+			.authorizeHttpRequests(auth -> auth
+				.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+				.dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.FORWARD).permitAll()
+				.requestMatchers("/", "/auth/**", "/v1/auth/**", "/static/**", "/error.web").permitAll()
+				.requestMatchers("/posts.web", "/v1/posts/**").authenticated()
+				.anyRequest().permitAll())
+			.formLogin(form -> form.disable())
+			/* [2026-12-10][pluto#plutozone.com][REPORT: Development Mode]
+			.exceptionHandling(exception -> exception
+				.authenticationEntryPoint((request, response, e) -> response.sendRedirect("/auth/login.web")))
+			*/
+			.logout(logout -> logout
+				.logoutUrl("/logout")
+				.logoutSuccessUrl("/login?logout")
+				.clearAuthentication(true).invalidateHttpSession(true).deleteCookies("accessToken"));
 		return http.build();
 	}
 }

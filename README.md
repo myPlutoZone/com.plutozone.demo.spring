@@ -53,9 +53,7 @@ Copyright © 2005 plutozone.com All Rights Reserved
 | Frontend | HTTP Client | Axios or Fetch |
 | Common | Source | Git |
 
-### 1-2. 향후(=TODO)
-- README.md 현행화(하기 테이블 등)
-
+### 1-2. 향후
 | 영역 | 현재 또는 대상 | 개선 |
 | :--- | :--- | :--- |
 | Spring Framework Version | 7.x | 7.x 최신 patch |
