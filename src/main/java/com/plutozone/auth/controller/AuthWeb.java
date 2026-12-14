@@ -103,6 +103,7 @@ public class AuthWeb {
 		// [2026-11-12][pluto#plutozone.com][TODO-권장: @RequestParam을 DTO로 변경]
 		authSrvc.signup(email, password, nmNick);
 		
+		// [2026-12-14][pluto#plutozone.com][TODO-개선: 정상적으로 가입 완료 시 안내 후 즉시 로그인 처리 여부]
 		return "redirect:/auth/login.web?registered";
 	}
 	

@@ -133,8 +133,8 @@ public class SecurityConfig {
 				.authenticationEntryPoint((request, response, e) -> response.sendRedirect("/auth/login.web")))
 			*/
 			.logout(logout -> logout
-				.logoutUrl("/logout")
-				.logoutSuccessUrl("/login?logout")
+				.logoutUrl("/auth/logout.web")
+				.logoutSuccessUrl("/auth/login.web?logout")
 				.clearAuthentication(true).invalidateHttpSession(true).deleteCookies("accessToken"));
 		return http.build();
 	}
