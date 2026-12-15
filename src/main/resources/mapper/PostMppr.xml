@@ -17,7 +17,7 @@
 			tb_post
 		WHERE
 			seq_post = #{seqPost}
-	</select>	
+	</select>
 	<insert id="insert">
 		INSERT INTO tb_post
 			(title, content, register, dt_reg)

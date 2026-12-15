@@ -24,11 +24,14 @@
 					<p th:text="${p.content}">content</p>
 				</li>
 			</ul>
-			<a class="btnMore"  href="/auth/logout.web">로그아웃</a>
+			<a class="btnMore" href="javascript:frmLogout.submit();">로그아웃</a>
 		</article>
 	</section>
 	<th:block th:replace="~{common/footer :: footer}"></th:block>
 </div>
+</form>
+<form id="frmLogout" method="post" action="/auth/logout.web">
+	<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
 </form>
 </body>
 </html>
