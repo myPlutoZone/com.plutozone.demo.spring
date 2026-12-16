@@ -26,4 +26,4 @@ package com.plutozone.post.dto;
  * <p>DESCRIPTION:</p>
  * <p>IMPORTANT:</p>
  */
-public record PostDto(long seqPost, String title, String content, long register, String dtReg) {}
+public record PostDto(long seqPost, String title, String content, long register, String dtReg, String nmNick) {}

@@ -23,12 +23,16 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import com.plutozone.common.service.JwtSrvc;
+import com.plutozone.util.servlet.Request;
 
 import java.io.IOException;
 
@@ -41,6 +45,8 @@ import java.io.IOException;
  * <p>IMPORTANT:</p>
  */
 public class JwtFilter extends OncePerRequestFilter {
+	
+	private static final Logger logger = LoggerFactory.getLogger(JwtFilter.class);
 	
 	private final JwtSrvc jwtSrvc = new JwtSrvc();
 	
@@ -73,8 +79,11 @@ public class JwtFilter extends OncePerRequestFilter {
 				var auth = new UsernamePasswordAuthenticationToken(new AuthMember(seqMbr, email, nmNick), null, AuthorityUtils.createAuthorityList("ROLE_USER"));
 				SecurityContextHolder.getContext().setAuthentication(auth);
 			}
-			catch (Exception ignored) {
-				// Invalid/expired JWT => request remains anonymous.
+			catch (Exception e) {
+				logger.error("REGION ***************************[COMMON.JWTFILTER]***************************");
+				logger.error("Message: {}", e.getMessage(), e);
+				logger.error("IP     : {}", Request.getRemoteAddr(request, "nginx"));
+				logger.error("END REGION ***********************[COMMON.JWTFILTER]***************************\n");
 			}
 		}
 		chain.doFilter(request, response);

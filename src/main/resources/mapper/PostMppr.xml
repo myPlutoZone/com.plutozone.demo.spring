@@ -3,21 +3,37 @@
 <mapper namespace="com.plutozone.post.mapper.PostMppr">
 	<select id="list" resultType="com.plutozone.post.dto.PostDto">
 		SELECT
-			seq_post AS seqPost, title, content, register, dt_reg AS dtReg
+			tb_post.seq_post	AS seqPost
+			, tb_post.title
+			, tb_post.content
+			, tb_post.register
+			, tb_post.dt_reg	AS dtReg
+			, tb_mbr.nm_nick	AS nmNick
 		FROM
 			tb_post
+		INNER JOIN tb_mbr
+			ON tb_post.register = tb_mbr.seq_mbr
 		ORDER BY
 			seq_post DESC
 		LIMIT #{size} OFFSET #{offset}
-	</select>	
+	</select>
+	
 	<select id="select" resultType="com.plutozone.post.dto.PostDto">
 		SELECT
-			seq_post AS seqPost, title, content, register, dt_reg AS dtReg
+			tb_post.seq_post	AS seqPost
+			, tb_post.title
+			, tb_post.content
+			, tb_post.register
+			, tb_post.dt_reg	AS dtReg
+			, tb_mbr.nm_nick	AS nmNick
 		FROM
 			tb_post
+		INNER JOIN tb_mbr
+			ON tb_post.register = tb_mbr.seq_mbr
 		WHERE
 			seq_post = #{seqPost}
 	</select>
+	
 	<insert id="insert">
 		INSERT INTO tb_post
 			(title, content, register, dt_reg)
