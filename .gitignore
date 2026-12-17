@@ -1,7 +1,3 @@
-/convert-to-lf.cmd
-/convert-to-lf.ps1
-
-
 HELP.md
 target/
 !.mvn/wrapper/maven-wrapper.jar
