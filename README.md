@@ -53,7 +53,8 @@ Copyright © 2005 plutozone.com All Rights Reserved
 | Frontend | HTTP Client | Axios or Fetch |
 | Common | Source | Git |
 
-### 1-2. 향후(개선 or 권장 or 확장)
+### 1-2. 향후(필수 or 개선 or 권장 or 확장)
+- [예정] [필수] JWT 만료에 따른 응답(403) 개선 및 JWT 만료 갱신 방안
 - [예정] [개선] Non-Builder(Maven, Gradle, ...) or Ant for 성능 및 확장
 - [예정] [개선] Thymeleaf vs. JSP + JSTL for Page Navigator, Tag Library, ...
 - [예정] [개선] applicaiton.properies(로컬, 개발, 상용 등)
