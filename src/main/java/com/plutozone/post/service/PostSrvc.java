@@ -44,7 +44,7 @@ public class PostSrvc {
 	}
 	
 	/**
-	 * @param long(seq_post)
+	 * @param long(seqPost)
 	 * @return PostDto
 	 * 
 	 * @since 2026-11-05
@@ -52,8 +52,8 @@ public class PostSrvc {
 	 * <p>IMPORTANT:</p>
 	 * <p>EXAMPLE:</p>
 	 */
-	public PostDto select(long seq_post) {
-		return mapper.select(seq_post);
+	public PostDto select(long seqPost) {
+		return mapper.select(seqPost);
 	}
 	
 	/**

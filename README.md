@@ -61,7 +61,7 @@ Copyright © 2005 plutozone.com All Rights Reserved
 - [예정] [개선] Dynamic Properties
 - [예정] [개선] 에러 Web 페이지와 API 응답 등 for 보안
 - [예정] [개선] JWT Payload(중요 정보 암호화 등 포함)
-- [예정] [개선] API 요청 및 응답에 header/body 구조(문자열 for header.ver) 적용 및 규격서 제공
+- [예정] [개선] API 요청 및 응답에 header(응답 코드 및 메시지 포함)/body 구조(문자열 for header.ver) 적용 및 규격서 제공
 - [예정] [개선] CI 테이블 분리와 개인정보 암호화 그리고 검색용 HMAC 여부(원본 = 암호화 저장 by AES-256 + 검색 인덱스 by HMAC-SHA256)
 - [예정] [권장] Spring 등 라이브러리 패치 등 관리 방안(시스템 및 서비스 관리 메뉴얼에 기재 포함)
 - [예정] [확장] 서버 측에서 Redis나 JTI 차단 목록(deny-list)을 사용(참고: JWT는 stateless이며 로그 아웃 시 클라이언트는 해당 토큰을 즉시 폐기)

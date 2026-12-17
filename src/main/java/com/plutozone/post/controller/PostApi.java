@@ -64,7 +64,7 @@ public class PostApi {
 	}
 	
 	/**
-	 * @param long(id)
+	 * @param long(seqPost)
 	 * @return PostDto
 	 * 
 	 * @since 2026-12-04
@@ -72,9 +72,9 @@ public class PostApi {
 	 * <p>IMPORTANT:</p>
 	 * <p>EXAMPLE:</p>
 	 */
-	@GetMapping("/v1/posts/{id}")
-	PostDto view(@PathVariable long id) {
-		return postSrvc.select(id);
+	@GetMapping("/v1/posts/{seqPost}")
+	PostDto view(@PathVariable long seqPost) {
+		return postSrvc.select(seqPost);
 	}
 	
 	/**
