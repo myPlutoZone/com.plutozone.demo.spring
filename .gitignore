@@ -4,6 +4,15 @@ target/
 !**/src/main/**
 !**/src/test/**
 
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+
 ### STS ###
 .apt_generated
 .classpath
@@ -31,3 +40,12 @@ build/
 .vscode/
 /bin/
 /upload/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
