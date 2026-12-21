@@ -86,7 +86,7 @@ Copyright © 2005 plutozone.com All Rights Reserved
 ```text
                   Tomcat
                     ↓
-  web.xml / WebApplicaitonInitializer.java
+  WebApplicaitonInitializer.java + web.xml
                     ↓
             DispatcherServlet
                     ↓
@@ -115,8 +115,20 @@ Copyright © 2005 plutozone.com All Rights Reserved
 - 환경 변수(%MAVEN_HOME%) 및 경로(%MAVEN_HOME%\bin) 설정 후 확인(mvn -v)
 
 ### 3-2. Project
-```cmd
-tree /F > folder-structure.txt
+<!-- tree /F > folder-structure.txt -->
+```text
+com.plutozone.demo.spring/
+    ...
+├── pom.xml
+├── README.md
+    ...
+├── src
+│  ├─main
+│  │  ├─java
+│  │  │  └─com
+│  │  │      └─plutozone
+│  │  │          ├─auth
+...
 ```
 
 ### 3-3. pom.xml
