@@ -56,7 +56,7 @@ Copyright © 2005 plutozone.com All Rights Reserved
 ### 1-2. 향후(필수 or 개선 or 권장 or 확장)
 - [예정] [필수] 페이징, 검색, 댓글, 파일 업로드 등
 - [예정] [필수] JWT 만료에 따른 응답(403) 개선과 갱신(Refresh)
-- [예정] [개선] Non-Builder(Maven, Gradle, ...) only Java + Tomcat for 성능과 확장
+- [진행] [개선] Non-Builder(Maven, Gradle, ...) only Java + Tomcat for 성능과 확장
 - [예정] [개선] Thymeleaf vs. JSP + JSTL for Page Navigator, Tag Library, ...
 - [예정] [개선] Static Properties(로컬/개발/상용, KMS 등 at applicaiton.properies)
 - [예정] [개선] Dynamic Properties(서비스 차단/점검, 접속 제한 등)
